@@ -1,0 +1,77 @@
+{
+  "_comment": "bootstrap.sh vult dit automatisch in (kloon van github.com/JKCMedia/The-vault). Handmatig: kopieer naar ~/.claude/hooks/vaults.json en vervang /Users/joep/JKC Team Vault door het pad naar je lokale kloon van The-vault.",
+  "defaultVault": "team",
+  "fallbackInbox": {
+    "vault": "team",
+    "path": "Inbox"
+  },
+  "vaultRoot": "/Users/joep/JKC Team Vault",
+  "inboxVault": "Inbox",
+  "vaults": {
+    "team": {
+      "name": "JKC Team Vault",
+      "root": "/Users/joep/JKC Team Vault",
+      "aliases": [
+        "team",
+        "jkc",
+        "work"
+      ],
+      "saveStyle": "dated-daily",
+      "loadStyle": "folder-md",
+      "projectGlobs": [
+        "Projects/*"
+      ],
+      "inbox": "Inbox",
+      "index": "_index.md"
+    },
+    "school": {
+      "name": "School Vault",
+      "root": "/Users/joep/School Vault",
+      "aliases": [
+        "school",
+        "mhbo",
+        "summa",
+        "fontys"
+      ],
+      "saveStyle": "dated-daily",
+      "loadStyle": "folder-md",
+      "projectGlobs": [
+        "Projects/*"
+      ],
+      "inbox": "Inbox",
+      "index": "_index.md"
+    },
+    "personal": {
+      "name": "Persoonlijke Vault",
+      "root": "/Users/joep/Documents/Persoonlijk/Persoonlijke Vault",
+      "aliases": [
+        "persoonlijk",
+        "personal",
+        "prive"
+      ],
+      "saveStyle": "dated-daily",
+      "loadStyle": "folder-md",
+      "projectGlobs": [
+        "Projects/*"
+      ],
+      "inbox": "Inbox",
+      "index": "_index.md"
+    }
+  },
+  "cwdMatches": [
+    {
+      "match": "/Documents/School",
+      "vault": "school",
+      "path": "Projects/MHBO",
+      "name": "MHBO"
+    },
+    {
+      "match": "/Documents/Persoonlijk/Roblox-gimma",
+      "vault": "personal",
+      "path": "Projects/Roblox Lookout",
+      "name": "Roblox Lookout"
+    }
+  ],
+  "claudeKeys": [],
+  "globalFileRoutes": []
+}

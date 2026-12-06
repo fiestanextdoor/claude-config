@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# vaultctl — thin wrapper around ~/.claude/hooks/resolve.js.
+# node is fnm-shimmed (no /usr/bin/node), and a slash command's Bash shell may
+# have a bare PATH. Resolve an interpreter robustly; degrade to a JSON fallback
+# so /obs:save can still write to the JKC inbox instead of crashing.
+RESOLVE="$HOME/.claude/hooks/resolve.js"
+NODE_BIN="$(command -v node 2>/dev/null)"
+if [ -z "$NODE_BIN" ]; then
+  NODE_BIN="$(ls -t "$HOME"/.local/state/fnm_multishells/*/bin/node 2>/dev/null | head -1)"
+fi
+if [ -z "$NODE_BIN" ] || [ ! -x "$NODE_BIN" ]; then
+  printf '{"degrade":true,"fallback":{"vault":"jkc","path":"Context/Inbox"},"vaultName":"JKC vault"}\n'
+  exit 0
+fi
+exec "$NODE_BIN" "$RESOLVE" "$@"
